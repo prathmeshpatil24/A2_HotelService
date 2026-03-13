@@ -23,14 +23,14 @@ public class HotelController {
     }
 
     // Create Hotel
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<?> createHotel(@RequestBody HotelRequest request) {
 
         HotelResponse response = hotelService.createHotel(request);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of(
-                        "message", "new Hotel is created:- " + response.getHotelId(),
+                        "message", "new Hotel is created:- " + response .getHotelId(),
                         "status", HttpStatus.CREATED,
                         "timestamp", LocalDateTime.now()
                 ));
@@ -38,7 +38,7 @@ public class HotelController {
 
 
     // Get All Hotels
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<?> getAllHotels() {
 
         List<HotelResponse> hotels = hotelService.getAllHotels();
