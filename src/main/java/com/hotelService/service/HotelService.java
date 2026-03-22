@@ -1,13 +1,14 @@
 package com.hotelService.service;
 
-import com.hotelService.dto.HotelRequest;
-import com.hotelService.dto.HotelResponse;
+import com.hotelService.dto.*;
 import com.hotelService.entity.Hotel;
 import com.hotelService.exception.BadRequestException;
 import com.hotelService.exception.ResourceNotFoundException;
 import com.hotelService.repository.HotelRepository;
 import org.modelmapper.ModelMapper;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.UUID;
@@ -17,11 +18,15 @@ public class HotelService {
 
     private final HotelRepository hotelRepository;
     private final ModelMapper modelMapper;
+    private final RestTemplate restTemplate;
 
-    public HotelService(HotelRepository hotelRepository, ModelMapper modelMapper) {
+    public HotelService(HotelRepository hotelRepository, ModelMapper modelMapper, RestTemplate restTemplate) {
         this.hotelRepository = hotelRepository;
         this.modelMapper = modelMapper;
+        this.restTemplate = restTemplate;
     }
+
+    private final String RATING_SERVICE_URL = "http://localhost:9093/api/ratings";
 
     // Create hotel
     public HotelResponse createHotel(HotelRequest request) {
@@ -43,7 +48,6 @@ public class HotelService {
 
 
     // Get all hotels
-
     public List<HotelResponse> getAllHotels() {
 
         List<Hotel> hotels = hotelRepository.findAll();
@@ -58,7 +62,7 @@ public class HotelService {
     }
 
 
-    // Get hotel by ID
+    // Get hotel by ID , core functionality of this service
     public HotelResponse getHotelById(String hotelId) {
 
         Hotel hotel = hotelRepository.findById(hotelId)
@@ -66,6 +70,29 @@ public class HotelService {
                         new ResourceNotFoundException("Hotel not found with id: " + hotelId));
 
         return modelMapper.map(hotel, HotelResponse.class);
+    }
+
+    public HotelWithRatingsUserResponse getHotelWithRatingsAndUser(String hotelId){
+
+        HotelResponse hotelResponse = getHotelById(hotelId);
+
+        ResponseEntity<RatingApiResponse> ratingApiResponseEntity = restTemplate.getForEntity(
+                RATING_SERVICE_URL + "/by-hotel/" + hotelId,
+                RatingApiResponse.class
+        );
+
+        List<RatingResponse> ratingResponseList = ratingApiResponseEntity.getBody().getData();
+
+        HotelWithRatingsUserResponse response = new HotelWithRatingsUserResponse();
+        response.setHotelId(hotelResponse.getHotelId());
+        response.setName(hotelResponse.getName());
+        response.setLocation(hotelResponse.getLocation());
+        response.setAbout(hotelResponse.getAbout());
+        response.setRatingResponse(ratingResponseList);
+
+        return response;
+
+
     }
 
 

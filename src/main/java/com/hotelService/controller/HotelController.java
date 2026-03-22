@@ -2,6 +2,7 @@ package com.hotelService.controller;
 
 import com.hotelService.dto.HotelRequest;
 import com.hotelService.dto.HotelResponse;
+import com.hotelService.dto.HotelWithRatingsUserResponse;
 import com.hotelService.service.HotelService;
 
 import org.springframework.http.HttpStatus;
@@ -58,11 +59,13 @@ public class HotelController {
     @GetMapping("/{hotelId}")
     public ResponseEntity<?> getHotelById(@PathVariable String hotelId) {
 
-        HotelResponse hotel = hotelService.getHotelById(hotelId);
+       // HotelResponse hotel = hotelService.getHotelById(hotelId);
+
+        HotelWithRatingsUserResponse hotelWithRatingsAndUser = hotelService.getHotelWithRatingsAndUser(hotelId);
 
         return ResponseEntity.status(HttpStatus.OK)
                 .body(Map.of(
-                        "data", hotel,
+                        "data", hotelWithRatingsAndUser,
                         "message", "data fetched",
                         "timestamp", LocalDateTime.now(),
                         "status", HttpStatus.OK
