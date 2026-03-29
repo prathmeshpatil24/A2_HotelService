@@ -19,14 +19,18 @@ public class HotelService {
     private final HotelRepository hotelRepository;
     private final ModelMapper modelMapper;
     private final RestTemplate restTemplate;
+    private final RatingServiceClient ratingServiceClient;
 
-    public HotelService(HotelRepository hotelRepository, ModelMapper modelMapper, RestTemplate restTemplate) {
+    public HotelService(HotelRepository hotelRepository, ModelMapper modelMapper, RestTemplate restTemplate, RatingServiceClient ratingServiceClient) {
         this.hotelRepository = hotelRepository;
         this.modelMapper = modelMapper;
         this.restTemplate = restTemplate;
+        this.ratingServiceClient = ratingServiceClient;
     }
 
+
     private final String RATING_SERVICE_URL = "http://localhost:9093/api/ratings";
+//    private final String RATING_SERVICE_URL = "http://A3_RATINGSERVICE/api/ratings";
 
     // Create hotel
     public HotelResponse createHotel(HotelRequest request) {
@@ -76,10 +80,12 @@ public class HotelService {
 
         HotelResponse hotelResponse = getHotelById(hotelId);
 
-        ResponseEntity<RatingApiResponse> ratingApiResponseEntity = restTemplate.getForEntity(
-                RATING_SERVICE_URL + "/by-hotel/" + hotelId,
-                RatingApiResponse.class
-        );
+//        ResponseEntity<RatingApiResponse> ratingApiResponseEntity = restTemplate.getForEntity(
+//                RATING_SERVICE_URL + "/by-hotel/" + hotelId,
+//                RatingApiResponse.class
+//        );
+
+        ResponseEntity<RatingApiResponse> ratingApiResponseEntity = ratingServiceClient.getRatingsByHotel(hotelId);
 
         List<RatingResponse> ratingResponseList = ratingApiResponseEntity.getBody().getData();
 
@@ -91,8 +97,6 @@ public class HotelService {
         response.setRatingResponse(ratingResponseList);
 
         return response;
-
-
     }
 
 
@@ -119,7 +123,6 @@ public class HotelService {
 
         return modelMapper.map(updatedHotel, HotelResponse.class);
     }
-
 
     // Delete hotel
     public String deleteHotel(String hotelId) {

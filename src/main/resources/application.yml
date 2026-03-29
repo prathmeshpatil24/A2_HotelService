@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: a2_HotelService
+    name: A2-HOTELSERVICE
   datasource:
     url: jdbc:mysql://localhost:3306/microservices_db
     username: root
