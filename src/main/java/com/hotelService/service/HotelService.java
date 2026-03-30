@@ -21,7 +21,10 @@ public class HotelService {
     private final RestTemplate restTemplate;
     private final RatingServiceClient ratingServiceClient;
 
-    public HotelService(HotelRepository hotelRepository, ModelMapper modelMapper, RestTemplate restTemplate, RatingServiceClient ratingServiceClient) {
+    public HotelService(HotelRepository hotelRepository,
+                        ModelMapper modelMapper,
+                        RestTemplate restTemplate,
+                        RatingServiceClient ratingServiceClient) {
         this.hotelRepository = hotelRepository;
         this.modelMapper = modelMapper;
         this.restTemplate = restTemplate;
