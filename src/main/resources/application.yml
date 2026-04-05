@@ -1,21 +1,25 @@
-server:
-  port: 9092
+#server:
+#  port: 9092
 
 spring:
   application:
     name: A2-HOTELSERVICE
-  datasource:
-    url: jdbc:mysql://localhost:3306/microservices_db
-    username: root
-    password: system@1234
-    driver-class-name: com.mysql.cj.jdbc.Driver
-  jpa:
-    database-platform: org.hibernate.dialect.MySQLDialect
-    hibernate:
-      ddl-auto: update
-    show-sql: true
   config:
     import: optional:configserver:http://localhost:9095
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/microservices_db
+#    username: root
+#    password: system@1234
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#  jpa:
+#    database-platform: org.hibernate.dialect.MySQLDialect
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+
+#  config:
+#    import: optional:configserver:http://localhost:9095
+
 #eureka:
 #  client:
 #    register-with-eureka: true
